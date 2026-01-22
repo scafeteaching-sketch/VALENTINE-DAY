@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .heart-particle {
+            position: fixed;
+            bottom: -50px;
+            animation: floatUp 6s linear infinite;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 340px;
+            z-index: 10;
+        }
+
+        /* Image Box Container */
+        .image-box {
+            width: 100%;
+            height: 200px;
+            border-radius: 20px;
+            overflow: hidden; /* Keeps the image inside the rounded corners */
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff5f7;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* This makes the photo fill the box nicely */
+        }
+
+        h1 { color: #d63384; font-size: 24px; margin-bottom: 15px; }
+        p { color: #666; margin-bottom: 20px; }
+
+        .btn {
+            display: block; width: 100%; padding: 15px;
+            margin: 10px 0; border: none; border-radius: 50px;
+            font-size: 18px; font-weight: bold; cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes { background: #d63384; color: white; }
+        .no { background: #f8f9fa; color: #444; border: 1px solid #eee; }
+        .try-again { background: #ff85a1; color: white; }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #ffb3c1;
+            padding: 15px 5px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #d63384;
+            transition: 0.2s;
+        }
+        .option-btn:hover { background: #ffb3c1; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const card = document.getElementById('mainCard');
+
+        // 1. START PAGE
+        function showStartPage() {
+            card.innerHTML = `
+                <div class="image-box">
+                    <img src="yaaaa.gif" alt="Asking">
+                </div>
+                <h1>Will you be my Valentine?</h1>
+                <div class="buttons">
+                    <button class="btn yes" onclick="showDatePage()">YES 💕</button>
+                    <button class="btn no" onclick="showNoPage()">NO 😅</button>
+                </div>
+            `;
+        }
+
+        // 2. NO / TRY AGAIN PAGE
+        function showNoPage() {
+            card.innerHTML = `
+                <div class="image-box">
+                    <img src="catang.webp" alt="Sad">
+                </div>
+                <h1>you idiot...</h1>
+                <p>think again</p>
+                <button class="btn try-again" onclick="showStartPage()">Try Again 🔄</button>
+            `;
+        }
+
+        // 3. DATE OPTIONS PAGE
+        function showDatePage() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            card.innerHTML = `
+                <div class="image-box">
+                    <img src="cats.webp" alt="Happy">
+                </div>
+                <h1>Let's go on a date!</h1>
+                <p>Pick your favorite activity:</p>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="finalStep('')"></button>
+                    <button class="option-btn" onclick="finalStep('a Movie')">🍿 Movie</button>
+                    <button class="option-btn" onclick="finalStep('mini trip')">🌅 mini trip</button>
+                    <button class="option-btn" onclick="finalStep('Arcade')">🎮 Arcade</button>
+                </div>
+            `;
+        }
+
+        // 4. FINAL PAGE
+        function finalStep(choice) {
+            card.innerHTML = `
+                <div class="image-box">
+                    <img src="hai.webp" alt="Celebration">
+                </div>
+                <h1>It's a date!</h1>
+                <p style="font-size: 1.1rem; color: #d63384;">Can't wait for ${choice} with you! 
+                    <BR>I LOVE YOU BABE</p>
+            `;
+        }
+
+        // Background Hearts logic
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 400);
+
+        showStartPage();
+    </script>
+</body>
+</html>
